@@ -1,47 +1,82 @@
-# Repositorio de laboratorio 3
+# NovaDistribuidora · Laboratorio 3
 
-## Levantar la API y MLflow con Docker Compose
+La API convierte uno o varios mensajes de WhatsApp, incluidos audios ya transcritos, en una propuesta de pedido mayorista. Devuelve cantidades, precios, descuentos, total en quetzales, fecha de entrega y un mensaje para el cliente. Si un pedido necesita revisión humana, indica los motivos y los productos pendientes.
 
-1. Desde la raíz, ejecuta `cp -n .env.example .env` y configura `OPENROUTER_API_KEY` en `.env`. El modelo predeterminado es `nvidia/nemotron-3.5-super-vl:free`.
-2. Coloca `productos.parquet`, `sinonimos.parquet`, `precios_escala.parquet`, `clientes.parquet` e `historial_pedidos.parquet` en `datos/`. Si están en otra carpeta del host, indica su ruta con `DATA_DIR`. Compose monta esa carpeta en modo solo lectura. Para ejecutar la evaluación desde el host, coloca también `mensajes_dev.jsonl` en `ejemplos/`.
-3. Si ya ejecutas Uvicorn o MLflow localmente en los puertos 8000 o 5000, detén el proceso correspondiente. Valida la configuración y levanta los servicios.
+FastAPI valida la solicitud. LangChain usa OpenRouter para extraer operaciones de pedido con un esquema Pydantic. Python aplica el catálogo y las políticas comerciales de forma determinista. MLflow registra trazas y evaluaciones. [Decisiones y resultados](DECISIONES.md)
 
-   ```bash
-   docker compose config --quiet
-   docker compose build
-   docker compose up -d
-   docker compose ps
-   ```
+## Requisitos y configuración
 
-La API escucha en `http://127.0.0.1:8000`, con `GET /health` y `POST /v1/pedidos/interpretar`. La interfaz de MLflow está en `http://127.0.0.1:5000`. Dentro de Compose, la API usa `http://mlflow:5000` y sigue atendiendo pedidos cuando MLflow se interrumpe. El estado de esa dependencia se refleja en el cuerpo de `GET /health`.
+- Docker Engine con Docker Compose y acceso a Internet para descargar imágenes y consultar OpenRouter. El evaluador y las pruebas se ejecutan en el host con Python 3.14.4.
+- Coloca los cinco archivos docentes en `datos/`: `productos.parquet`, `sinonimos.parquet`, `precios_escala.parquet`, `clientes.parquet` e `historial_pedidos.parquet`. Compose monta la carpeta en modo solo lectura. `DATA_DIR` permite indicar otra ruta del host. Para evaluar, coloca también `mensajes_dev.jsonl` en `ejemplos/`.
+- Crea `.env` a partir de `.env.example` con `test -e .env || cp .env.example .env` desde la raíz. Configura `OPENROUTER_API_KEY` con una clave de tu propia cuenta y conserva `OPENROUTER_MODEL=nvidia/nemotron-3.5-super-vl:free`. Git ignora `.env`. [Claves de OpenRouter](https://openrouter.ai/keys)
 
-Ejecuta `docker compose down` para detener los servicios y conservar la base SQLite y los artefactos del volumen `mlflow-data`. El volumen y los archivos de las evaluaciones locales se almacenan por separado.
+Las variantes `:free` funcionan sin comprar créditos. OpenRouter publica un límite de 50 solicitudes diarias por cuenta sin recarga y 20 por minuto para los modelos gratuitos. Consulta la cuota actual de tu cuenta antes de evaluar. Los intentos fallidos pueden consumir cuota y la disponibilidad depende del proveedor. La aplicación exige el sufijo `:free`, fija en cero los precios máximos de entrada, salida y solicitud y deshabilita los reintentos automáticos y el fallback. [Modelos gratuitos y límites de OpenRouter](https://openrouter.ai/collections/free-models/)
 
-## MLflow y evaluación de NovaDistribuidora
-
-Desde la raíz, inicia MLflow en una terminal con el ambiente `lab03`.
+## Ejecutar con Docker Compose
 
 ```bash
-lab03/bin/python -m mlflow server --host 127.0.0.1 --port 5000 --workers 1 \
-  --backend-store-uri sqlite:///mlflow.db --artifacts-destination ./mlartifacts
+docker compose config --quiet
+docker compose up -d --build
+docker compose ps
+curl -sS http://127.0.0.1:8000/health
 ```
 
-El `.env` local debe contener `MLFLOW_TRACKING_URI=http://127.0.0.1:5000`, `DATA_DIR=datos`, `OPENROUTER_MODEL` y `OPENROUTER_API_KEY`. El servidor de la API se ejecuta con `lab03/bin/python -m uvicorn app.main:app --port 8000`. Las consultas a la API generan trazas en el experimento `Default`. El evaluador usa el mismo flujo de pedidos y registra una ejecución por invocación en `NovaDistribuidora - Evaluacion`.
+La API está en `http://127.0.0.1:8000`. MLflow está en `http://127.0.0.1:5000` y la API lo consulta internamente en `http://mlflow:5000`. Ambos puertos deben estar libres en el host. `GET /health` responde HTTP 200 con `{"estado":"ok"}` o con `estado: degradado` y un `motivo`. El chequeo verifica la configuración local de OpenRouter sin consumir cuota. Durante la inicialización del volumen de MLflow o una interrupción, la API sigue interpretando pedidos y reporta `ok` cuando MLflow está disponible.
 
-### Comparación de la muestra fija
+`docker compose down` detiene los servicios y conserva SQLite y los artefactos en el volumen `mlflow-data`.
 
-Los siguientes comandos consumen hasta 15 solicitudes gratuitas cada uno. Ejecútalos en secuencia, cuando la cuota permita las 30 llamadas y estén disponibles las variantes gratuitas. El evaluador reserva 3,1 segundos entre comienzos de casos rápidos y el intérprete usa cero reintentos, sin fallback.
+## Usar la API
+
+`POST /v1/pedidos/interpretar` recibe el ID de cliente, la hora local de Guatemala del último mensaje y la lista de mensajes en orden cronológico. Este ejemplo puede consumir una solicitud gratuita.
 
 ```bash
-lab03/bin/python -m evaluacion.evaluar --modelo nvidia/nemotron-3.5-super-vl:free
-lab03/bin/python -m evaluacion.evaluar --modelo liquid/lfm-3-1.7b:free
+curl -sS http://127.0.0.1:8000/v1/pedidos/interpretar \
+  -H 'Content-Type: application/json' \
+  -d '{"cliente_id":"C001","fecha_hora":"2026-11-23T15:20","mensajes":["Buenas, mándeme 2 fardos de kola 600"]}'
 ```
 
-Sin `--ids` ni `--todos` se usa `evaluacion/muestra.json`. Puedes indicar `--ids D079 D082` para una muestra distinta o `--todos` para procesar los 89 casos cuando haya cuota. Cada ejecución guarda sus parámetros, calificaciones, respuestas esperadas y obtenidas, y errores en `evidencia/evaluacion-<run_id>.json`. MLflow conserva el mismo informe como artefacto.
+| HTTP | Resultado |
+| --- | --- |
+| 200 | Propuesta con estado `confirmado`, `requiere_revision` o `fuera_de_alcance`. Incluye `cliente_id`, `lineas`, `total`, `fecha_entrega`, `sustituciones`, `pendientes`, `motivos_revision` y `mensaje_cliente`. |
+| 404 | Cliente desconocido. |
+| 422 | Solicitud inválida. La fecha debe usar `AAAA-MM-DDTHH:MM` y debe haber al menos un mensaje con texto. |
+| 502, 503, 504 | Respuesta del intérprete inválida, servicio no disponible o tiempo de espera agotado, respectivamente. |
 
-### Criterios
+Las respuestas 404 y 422 se generan antes de llamar al modelo. Las fechas de entrega usan `AAAA-MM-DD` o `null` si no corresponde.
 
-- La exactitud global exige coincidencia de estado, líneas completas, total, fecha, sustituciones, pendientes y motivos de revisión. Para los pendientes se comparan el motivo y las opciones. Las colecciones se comparan sin importar el orden y conservando duplicados. Los importes se comparan con `Decimal` y las fechas como fechas ISO.
-- El texto de los pendientes se compara literalmente y por separado como una colección sin orden. El informe conserva ambos textos y los campos semánticos. La tasa textual entre casos con pendientes usa cualquier caso con pendientes esperados u obtenidos.
-- Los fallos sin respuesta son incorrectos en todas las calificaciones y permanecen en el denominador. Se mide la latencia de cada intento y se reportan la media y el p95 por interpolación lineal.
-- Los tokens y el costo provienen de la respuesta de OpenRouter. Un valor desconocido aparece como `null`. La suma de valores conocidos y la cantidad de casos sin ese dato se reportan por separado.
+## Pruebas y evaluación
+
+Desde la raíz, activa el ambiente local `lab03`. En una copia nueva puedes crearlo con `python3.14 -m venv lab03` e instalar `requirements.txt`. Las pruebas buscan los Parquet en `datos/` y simulan el proveedor.
+
+```bash
+source lab03/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest
+```
+
+Con MLflow de Compose activo, conserva `MLFLOW_TRACKING_URI=http://127.0.0.1:5000` en el `.env` del host y ejecuta los modelos en secuencia. Cada comando intenta hasta 15 casos de la [muestra fija](evaluacion/muestra.json), incluidos los [cinco casos propios](evaluacion/mensajes_propios.jsonl). El evaluador se detiene ante un HTTP 503 del flujo de pedidos.
+
+```bash
+python -m evaluacion.evaluar --modelo nvidia/nemotron-3.5-super-vl:free
+python -m evaluacion.evaluar --modelo liquid/lfm-3-1.7b:free
+```
+
+Usa `--ids D079 D082` para seleccionar casos en orden o `--todos` para los 89 casos si la cuota lo permite. Para reproducir la ampliación de NVIDIA en Bash, pasa los IDs de [su muestra](evaluacion/muestra_ampliada_nvidia.json):
+
+```bash
+mapfile -t ids < <(python -c 'import json; from pathlib import Path; print(*[caso["id"] for caso in json.loads(Path("evaluacion/muestra_ampliada_nvidia.json").read_text())["casos"]], sep="\n")')
+python -m evaluacion.evaluar --modelo nvidia/nemotron-3.5-super-vl:free --ids "${ids[@]}"
+```
+
+Cada ejecución guarda un JSON en `evidencia/evaluacion-<run_id>.json` y registra métricas y el informe en el experimento `NovaDistribuidora - Evaluacion`. Las trazas aparecen en `Default`. Revisa el contenido de los nuevos informes antes de compartirlos.
+
+Para ejecutar la API sin Compose, usa `python -m uvicorn app.main:app --port 8000` con los datos y el `.env` configurados. Si también ejecutas MLflow sin Compose, inicia `python -m mlflow server --host 127.0.0.1 --port 5000 --workers 1 --backend-store-uri sqlite:///mlflow.db --artifacts-destination ./mlartifacts` en otra terminal.
+
+## Evidencias
+
+- [Comparación de modelos y ejecuciones originales](evidencia/comparacion.md).
+- [Evaluación ampliada](evidencia/evaluacion-ampliada-nvidia.md) y [consolidado de NVIDIA](evidencia/evaluacion-nvidia-consolidada.json).
+- [Validación en Docker y recuperación de MLflow](evidencia/docker-validacion.md).
+- Capturas de MLflow de las ejecuciones originales y del despliegue. [Listado de trazas](evidencia/mlflow-trazas.png) · [Detalle](evidencia/mlflow-detalle-traza.png) · [Evaluaciones](evidencia/mlflow-ejecuciones.png) · [Evaluación ampliada](evidencia/mlflow-evaluacion-ampliada.png) · [Traza desde Docker](evidencia/docker-mlflow-traza.png)
+
+Un volumen nuevo de MLflow muestra las trazas y ejecuciones que se registren allí. Para consultar las ejecuciones históricas, utiliza los informes y las capturas del repositorio.
