@@ -1,0 +1,617 @@
+{
+  "fuentes": {
+    "nvidia": "evaluacion-274c889ec2a84da4bb0d88579e4c98ee.json",
+    "liquid_original": "evaluacion-d444935c0456492b89e97f41c1768d03.json",
+    "liquid_continuacion": "evaluacion-feed81e841a548da94a256a3b5f37a48.json"
+  },
+  "denominador_exactitud": "Un intento por identificador ejecutado. Si hay continuación del mismo caso, usar su último intento y conservar el original por separado. Los fallos se incluyen; los casos sin intentar se indican aparte.",
+  "metricas": {
+    "nvidia": {
+      "casos": 15,
+      "errores": 0,
+      "latencia_media_s": 17.869176309666727,
+      "latencia_p95_s": 43.26689336449981,
+      "tasa_estado": 1,
+      "tasa_lineas": 1,
+      "tasa_total": 1,
+      "tasa_fecha_entrega": 1,
+      "tasa_sustituciones": 1,
+      "tasa_pendientes": 1,
+      "tasa_motivos_revision": 1,
+      "tasa_exactitud_global": 1,
+      "tasa_texto_pendientes": 1,
+      "casos_con_pendientes": 2,
+      "tasa_texto_en_casos_con_pendientes": 1,
+      "tokens_entrada_conocidos": 59331.0,
+      "tokens_entrada_desconocidos_casos": 0,
+      "tokens_salida_conocidos": 23738.0,
+      "tokens_salida_desconocidos_casos": 0,
+      "costo_usd_conocidos": 0.0,
+      "costo_usd_desconocidos_casos": 0
+    },
+    "liquid": {
+      "casos": 8,
+      "errores": 2,
+      "latencia_media_s": 9.288478983499772,
+      "latencia_p95_s": 20.982623078799588,
+      "tasa_estado": 0.625,
+      "tasa_lineas": 0.5,
+      "tasa_total": 0.5,
+      "tasa_fecha_entrega": 0.75,
+      "tasa_sustituciones": 0.75,
+      "tasa_pendientes": 0.625,
+      "tasa_motivos_revision": 0.625,
+      "tasa_exactitud_global": 0.5,
+      "tasa_texto_pendientes": 0.625,
+      "casos_con_pendientes": 1,
+      "tasa_texto_en_casos_con_pendientes": 0,
+      "tokens_entrada_conocidos": 23137.0,
+      "tokens_entrada_desconocidos_casos": 2,
+      "tokens_salida_conocidos": 21206.0,
+      "tokens_salida_desconocidos_casos": 2,
+      "costo_usd_conocidos": 0.0,
+      "costo_usd_desconocidos_casos": 2
+    }
+  },
+  "nvidia_en_casos_comunes": {
+    "casos": 8,
+    "errores": 0,
+    "latencia_media_s": 17.93566796800019,
+    "latencia_p95_s": 58.87838452654987,
+    "tasa_estado": 1,
+    "tasa_lineas": 1,
+    "tasa_total": 1,
+    "tasa_fecha_entrega": 1,
+    "tasa_sustituciones": 1,
+    "tasa_pendientes": 1,
+    "tasa_motivos_revision": 1,
+    "tasa_exactitud_global": 1,
+    "tasa_texto_pendientes": 1,
+    "casos_con_pendientes": 0,
+    "tasa_texto_en_casos_con_pendientes": null,
+    "tokens_entrada_conocidos": 31611.0,
+    "tokens_entrada_desconocidos_casos": 0,
+    "tokens_salida_conocidos": 10920.0,
+    "tokens_salida_desconocidos_casos": 0,
+    "costo_usd_conocidos": 0.0,
+    "costo_usd_desconocidos_casos": 0
+  },
+  "liquid_sin_intentar": [
+    "D079",
+    "D082",
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005"
+  ],
+  "casos": {
+    "D002": {
+      "nvidia": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 3.9074303730012616,
+        "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+        "tokens_entrada": 3936,
+        "tokens_salida": 375,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_original": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 7.119118763999722,
+        "modelo_devuelto": "liquid/lfm-3-1.7b:free",
+        "tokens_entrada": 3847,
+        "tokens_salida": 2125,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_continuacion": null,
+      "liquid_intento_calificado": "liquid_original"
+    },
+    "D006": {
+      "nvidia": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 8.576913979999517,
+        "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+        "tokens_entrada": 3909,
+        "tokens_salida": 934,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_original": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 7.018309757000679,
+        "modelo_devuelto": "liquid/lfm-3-1.7b:free",
+        "tokens_entrada": 3821,
+        "tokens_salida": 1997,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_continuacion": null,
+      "liquid_intento_calificado": "liquid_original"
+    },
+    "D009": {
+      "nvidia": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 22.23037178300001,
+        "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+        "tokens_entrada": 3970,
+        "tokens_salida": 2746,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_original": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 14.663380907999453,
+        "modelo_devuelto": "liquid/lfm-3-1.7b:free",
+        "tokens_entrada": 3877,
+        "tokens_salida": 4686,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_continuacion": null,
+      "liquid_intento_calificado": "liquid_original"
+    },
+    "D025": {
+      "nvidia": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 9.184819582000273,
+        "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+        "tokens_entrada": 3947,
+        "tokens_salida": 1135,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_original": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 24.38529193999966,
+        "modelo_devuelto": "liquid/lfm-3-1.7b:free",
+        "tokens_entrada": 3856,
+        "tokens_salida": 6132,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": false,
+          "total": false,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": false,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_continuacion": null,
+      "liquid_intento_calificado": "liquid_original"
+    },
+    "D038": {
+      "nvidia": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 4.089645584999744,
+        "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+        "tokens_entrada": 3953,
+        "tokens_salida": 273,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_original": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 6.901602817999446,
+        "modelo_devuelto": "liquid/lfm-3-1.7b:free",
+        "tokens_entrada": 3863,
+        "tokens_salida": 2150,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_continuacion": null,
+      "liquid_intento_calificado": "liquid_original"
+    },
+    "D052": {
+      "nvidia": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 7.767896031000419,
+        "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+        "tokens_entrada": 3934,
+        "tokens_salida": 942,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_original": {
+        "codigo": 503,
+        "error": "El intérprete no está disponible.",
+        "latencia_s": 0.21924541000043973,
+        "modelo_devuelto": null,
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "costo_usd": null,
+        "calificaciones": {
+          "estado": false,
+          "lineas": false,
+          "total": false,
+          "fecha_entrega": false,
+          "sustituciones": false,
+          "pendientes": false,
+          "motivos_revision": false,
+          "texto_pendientes": false,
+          "exactitud_global": false
+        }
+      },
+      "liquid_continuacion": null,
+      "liquid_intento_calificado": "liquid_original"
+    },
+    "D056": {
+      "nvidia": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 9.11633656000049,
+        "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+        "tokens_entrada": 3966,
+        "tokens_salida": 1118,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_original": null,
+      "liquid_continuacion": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 13.76626773299904,
+        "modelo_devuelto": "liquid/lfm-3-1.7b:free",
+        "tokens_entrada": 3873,
+        "tokens_salida": 4116,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": false,
+          "lineas": false,
+          "total": false,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": false,
+          "motivos_revision": false,
+          "exactitud_global": false,
+          "texto_pendientes": false
+        }
+      },
+      "liquid_intento_calificado": "liquid_continuacion"
+    },
+    "D073": {
+      "nvidia": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 78.6119298499998,
+        "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+        "tokens_entrada": 3996,
+        "tokens_salida": 3397,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_original": null,
+      "liquid_continuacion": {
+        "codigo": 503,
+        "error": "El intérprete no está disponible.",
+        "latencia_s": 0.23461453799973242,
+        "modelo_devuelto": null,
+        "tokens_entrada": null,
+        "tokens_salida": null,
+        "costo_usd": null,
+        "calificaciones": {
+          "estado": false,
+          "lineas": false,
+          "total": false,
+          "fecha_entrega": false,
+          "sustituciones": false,
+          "pendientes": false,
+          "motivos_revision": false,
+          "texto_pendientes": false,
+          "exactitud_global": false
+        }
+      },
+      "liquid_intento_calificado": "liquid_continuacion"
+    },
+    "D079": {
+      "nvidia": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 18.889646341000116,
+        "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+        "tokens_entrada": 3956,
+        "tokens_salida": 1873,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_original": null,
+      "liquid_continuacion": null,
+      "liquid_intento_calificado": null
+    },
+    "D082": {
+      "nvidia": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 19.972932327998933,
+        "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+        "tokens_entrada": 3941,
+        "tokens_salida": 2353,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_original": null,
+      "liquid_continuacion": null,
+      "liquid_intento_calificado": null
+    },
+    "P001": {
+      "nvidia": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 10.063832108000497,
+        "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+        "tokens_entrada": 3948,
+        "tokens_salida": 1374,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_original": null,
+      "liquid_continuacion": null,
+      "liquid_intento_calificado": null
+    },
+    "P002": {
+      "nvidia": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 21.621909088000393,
+        "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+        "tokens_entrada": 3983,
+        "tokens_salida": 957,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_original": null,
+      "liquid_continuacion": null,
+      "liquid_intento_calificado": null
+    },
+    "P003": {
+      "nvidia": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 28.119020584999816,
+        "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+        "tokens_entrada": 3966,
+        "tokens_salida": 2622,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_original": null,
+      "liquid_continuacion": null,
+      "liquid_intento_calificado": null
+    },
+    "P004": {
+      "nvidia": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 15.602391631999126,
+        "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+        "tokens_entrada": 3963,
+        "tokens_salida": 2240,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_original": null,
+      "liquid_continuacion": null,
+      "liquid_intento_calificado": null
+    },
+    "P005": {
+      "nvidia": {
+        "codigo": 200,
+        "error": null,
+        "latencia_s": 10.282568819000517,
+        "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+        "tokens_entrada": 3963,
+        "tokens_salida": 1399,
+        "costo_usd": 0,
+        "calificaciones": {
+          "estado": true,
+          "lineas": true,
+          "total": true,
+          "fecha_entrega": true,
+          "sustituciones": true,
+          "pendientes": true,
+          "motivos_revision": true,
+          "exactitud_global": true,
+          "texto_pendientes": true
+        }
+      },
+      "liquid_original": null,
+      "liquid_continuacion": null,
+      "liquid_intento_calificado": null
+    }
+  }
+}
