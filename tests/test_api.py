@@ -1,9 +1,11 @@
+from contextlib import nullcontext
 from unittest.mock import Mock
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from app import main
+from app import main, observabilidad
 from app.data import DIRECTORIO_DATOS, cargar_datos
 from app.interpreter import ErrorInterpretacion, InterpreteNoDisponible, TiempoInterpretacionAgotado
 from app.schemas import InterpretacionPedido
@@ -11,6 +13,11 @@ from app.schemas import InterpretacionPedido
 PEDIDOS = "/v1/pedidos/interpretar"
 SOLICITUD = {"cliente_id": "C001", "fecha_hora": "2026-11-22T13:59", "mensajes": ["Mándeme dos kola 600"]}
 MOVIMIENTO = {"operacion": "agregar", "sku": "B01", "cantidad": 2, "texto": "dos kola 600"}
+
+
+@pytest.fixture(autouse=True)
+def sin_tracking_real(monkeypatch):
+    monkeypatch.setenv("MLFLOW_TRACKING_URI", "")
 
 
 @pytest.fixture
@@ -163,3 +170,40 @@ def test_mlflow_degradado_no_impide_procesar_pedidos(datos):
         assert respuesta.json() == {"estado": "degradado", "motivo": "MLflow no disponible"}
         interprete.assert_not_called()
         assert cliente.post(PEDIDOS, json=SOLICITUD).status_code == 200
+
+
+def test_caida_y_recuperacion_de_mlflow(monkeypatch, datos):
+    monkeypatch.setenv("MLFLOW_TRACKING_URI", "http://mlflow.prueba:5000")
+    monkeypatch.setattr(main, "configurar_mlflow", Mock())
+    probe = Mock(side_effect=[httpx.ConnectError("sin conexión"), nullcontext(httpx.Response(200))])
+    monkeypatch.setattr(observabilidad.httpx, "stream", probe)
+    crear_traza = Mock(side_effect=RuntimeError("detalle privado del backend"))
+    monkeypatch.setattr(observabilidad.mlflow, "start_span_no_context", crear_traza)
+    interprete = Mock(return_value=InterpretacionPedido(fuera_de_alcance=False, operaciones=[MOVIMIENTO]))
+
+    with TestClient(main.crear_app(datos=datos, interpretar=interprete)) as cliente:
+        caido = cliente.get("/health")
+        assert caido.status_code == 200
+        assert caido.json() == {"estado": "degradado", "motivo": "MLflow no disponible"}
+        assert cliente.post(PEDIDOS, json=SOLICITUD).status_code == 200
+        crear_traza.assert_called_once()
+        recuperado = cliente.get("/health")
+        assert recuperado.status_code == 200
+        assert recuperado.json() == {"estado": "ok"}
+        probe.assert_called_with("GET", "http://mlflow.prueba:5000/health", timeout=0.5)
+
+
+def test_traza_registra_la_entrada_sin_la_clave(monkeypatch, datos):
+    clave = "clave-ficticia-solo-para-prueba"
+    monkeypatch.setenv("OPENROUTER_API_KEY", clave)
+    monkeypatch.setenv("MLFLOW_TRACKING_URI", "http://mlflow.prueba:5000")
+    monkeypatch.setattr(main, "configurar_mlflow", Mock())
+    crear_traza = Mock()
+    monkeypatch.setattr(observabilidad.mlflow, "start_span_no_context", crear_traza)
+    interprete = Mock(return_value=InterpretacionPedido(fuera_de_alcance=False, operaciones=[MOVIMIENTO]))
+
+    with TestClient(main.crear_app(datos=datos, interpretar=interprete)) as cliente:
+        respuesta = cliente.post(PEDIDOS, json={**SOLICITUD, "mensajes": [f"Pedido, clave {clave}"]})
+    assert respuesta.status_code == 200
+    assert crear_traza.call_args.kwargs["inputs"]["mensajes"] == ["Pedido, clave [redactado]"]
+    assert crear_traza.return_value.end.call_args.kwargs["outputs"]["respuesta"] == respuesta.json()

@@ -6,6 +6,7 @@ import pytest
 
 from app import interpreter
 from app.data import DIRECTORIO_DATOS, cargar_datos
+from app.pedidos import procesar_pedido
 from app.schemas import SolicitudPedido
 
 PEDIDO = SolicitudPedido(
@@ -15,12 +16,28 @@ PEDIDO = SolicitudPedido(
 OPERACION = {"operacion": "agregar", "sku": "B07", "texto": "dos fardos de agua", "cantidad": "2", "unidad": "fardo"}
 
 
-def respuesta_chat(contenido):
+def respuesta_chat(contenido, uso=None):
     return httpx.Response(200, json={
         "id": "prueba", "object": "chat.completion", "created": 0, "model": "modelo-de-prueba",
+        "usage": uso,
         "choices": [{"index": 0, "message": {"role": "assistant", "content": json.dumps(contenido)},
                      "finish_reason": "stop"}],
     })
+
+
+@pytest.mark.parametrize("costo", [0, None])
+def test_consumo_de_openrouter_se_propaga_sin_confundir_cero_con_desconocido(adaptador, costo):
+    uso = {"prompt_tokens": 30, "completion_tokens": 5, "total_tokens": 35}
+    if costo is not None:
+        uso["cost"] = costo
+    respuesta = {"fuera_de_alcance": False, "operaciones": [OPERACION]}
+    interpretar = adaptador(lambda _: respuesta_chat(respuesta, uso))
+
+    resultado = procesar_pedido(PEDIDO, cargar_datos(DIRECTORIO_DATOS), interpretar)
+    assert resultado.respuesta is not None
+    assert resultado.consumo == {
+        "modelo_devuelto": "modelo-de-prueba", "tokens_entrada": 30, "tokens_salida": 5, "costo_usd": costo,
+    }
 
 
 @pytest.fixture
