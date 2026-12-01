@@ -26,7 +26,7 @@ def respuesta_chat(contenido):
 @pytest.fixture
 def adaptador(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "clave-ficticia-de-prueba")
-    monkeypatch.setenv("OPENROUTER_MODEL", "modelo-de-prueba")
+    monkeypatch.setenv("OPENROUTER_MODEL", "pruebas/modelo:free")
     clase_chat = interpreter.ChatOpenAI
 
     def construir(servidor):
@@ -56,9 +56,13 @@ def test_una_peticion_estructurada_con_catalogo_e_historial(adaptador):
     peticion = peticiones[0]
     assert str(peticion.url) == "https://openrouter.ai/api/v1/chat/completions"
     payload = json.loads(peticion.content)
-    assert payload["model"] == "modelo-de-prueba"
+    assert payload["model"] == "pruebas/modelo:free"
     assert payload["temperature"] == 0
-    assert payload["provider"] == {"require_parameters": True}
+    assert payload["provider"] == {
+        "require_parameters": True,
+        "allow_fallbacks": False,
+        "max_price": {"prompt": 0, "completion": 0, "request": 0},
+    }
     formato = payload["response_format"]
     assert formato["type"] == "json_schema"
     assert formato["json_schema"]["strict"] is True
@@ -75,6 +79,12 @@ def test_una_peticion_estructurada_con_catalogo_e_historial(adaptador):
         cargar_datos(DIRECTORIO_DATOS).ultimo_entregado(PEDIDO.cliente_id)
     )
     assert json.loads(entrada["content"]) == {"mensajes": PEDIDO.mensajes}
+
+
+def test_rechaza_modelo_sin_variante_gratuita(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "clave-ficticia-de-prueba")
+    monkeypatch.setenv("OPENROUTER_MODEL", "pruebas/modelo")
+    assert interpreter.crear_interprete(cargar_datos(DIRECTORIO_DATOS)) is None
 
 
 @pytest.mark.parametrize(("error_http", "excepcion"), [

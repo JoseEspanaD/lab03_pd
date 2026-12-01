@@ -13,7 +13,7 @@ from .data import DatosPedidos
 from .schemas import InterpretacionPedido, SolicitudPedido
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
-MODELO_PREDETERMINADO = "openai/gpt-4.1-mini"
+MODELO_PREDETERMINADO = "nvidia/nemotron-3.5-super-vl:free"
 InterpretePedido = Callable[[SolicitudPedido], InterpretacionPedido]
 
 INSTRUCCIONES = """Interpreta en español los mensajes de WhatsApp de NovaDistribuidora.
@@ -61,18 +61,23 @@ class TiempoInterpretacionAgotado(ErrorInterpretacion):
 
 def crear_interprete(datos: DatosPedidos) -> InterpretePedido | None:
     api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
-    if not api_key:
+    modelo_id = os.getenv("OPENROUTER_MODEL", "").strip() or MODELO_PREDETERMINADO
+    if not api_key or not modelo_id.endswith(":free"):
         return None
 
     modelo = ChatOpenAI(
         api_key=api_key,
         base_url=OPENROUTER_BASE_URL,
-        model=os.getenv("OPENROUTER_MODEL", "").strip() or MODELO_PREDETERMINADO,
+        model=modelo_id,
         temperature=0,
         timeout=30,
         max_retries=0,
         use_responses_api=False,
-        extra_body={"provider": {"require_parameters": True}},
+        extra_body={"provider": {
+            "require_parameters": True,
+            "allow_fallbacks": False,
+            "max_price": {"prompt": 0, "completion": 0, "request": 0},
+        }},
     ).with_structured_output(InterpretacionPedido, method="json_schema", strict=True, include_raw=True)
 
     catalogo = [
