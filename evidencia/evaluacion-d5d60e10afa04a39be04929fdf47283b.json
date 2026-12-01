@@ -1,0 +1,1330 @@
+{
+  "run_id": "d5d60e10afa04a39be04929fdf47283b",
+  "parametros": {
+    "modelo": "nvidia/nemotron-3.5-super-vl:free",
+    "casos": 15,
+    "ids": "D032,D053,D039,D040,D076,D084,D080,D066,D065,D027,D023,D047,D070,D074,D028",
+    "intervalo_s": 3.1
+  },
+  "metricas": {
+    "casos": 15,
+    "errores": 0,
+    "latencia_media_s": 13.573407254599806,
+    "latencia_p95_s": 19.492420758000662,
+    "tasa_estado": 0.8666666666666667,
+    "tasa_lineas": 0.8,
+    "tasa_total": 0.8,
+    "tasa_fecha_entrega": 1,
+    "tasa_sustituciones": 1,
+    "tasa_pendientes": 0.8,
+    "tasa_motivos_revision": 0.8,
+    "tasa_exactitud_global": 0.8,
+    "tasa_texto_pendientes": 0.7333333333333333,
+    "casos_con_pendientes": 6,
+    "tasa_texto_en_casos_con_pendientes": 0.3333333333333333,
+    "tokens_entrada_conocidos": 59229.0,
+    "tokens_entrada_desconocidos_casos": 0,
+    "tokens_salida_conocidos": 23865.0,
+    "tokens_salida_desconocidos_casos": 0,
+    "costo_usd_conocidos": 0.0,
+    "costo_usd_desconocidos_casos": 0
+  },
+  "resultados": [
+    {
+      "id": "D032",
+      "tipo": "agotado",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 11.581172430000152,
+      "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens_entrada": 3972,
+      "tokens_salida": 1159,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "requiere_revision",
+        "lineas": [
+          {
+            "sku": "B01",
+            "cantidad": 24,
+            "precio_unitario": 120.0,
+            "descuento_pct": 5,
+            "subtotal": 2736.0
+          },
+          {
+            "sku": "P03",
+            "cantidad": 10,
+            "precio_unitario": 144.0,
+            "descuento_pct": 3,
+            "subtotal": 1396.8
+          },
+          {
+            "sku": "L04",
+            "cantidad": 6,
+            "precio_unitario": 216.0,
+            "descuento_pct": 3,
+            "subtotal": 1257.12
+          }
+        ],
+        "total": 5389.92,
+        "fecha_entrega": "2026-11-27",
+        "sustituciones": [
+          {
+            "sku_solicitado": "L05",
+            "sku_entregado": "L04",
+            "cantidad": 6
+          }
+        ],
+        "pendientes": [],
+        "motivos_revision": [
+          "credito_excedido"
+        ]
+      },
+      "obtenido": {
+        "estado": "requiere_revision",
+        "lineas": [
+          {
+            "sku": "B01",
+            "cantidad": 24,
+            "precio_unitario": 120.0,
+            "descuento_pct": 5,
+            "subtotal": 2736.0
+          },
+          {
+            "sku": "P03",
+            "cantidad": 10,
+            "precio_unitario": 144.0,
+            "descuento_pct": 3,
+            "subtotal": 1396.8
+          },
+          {
+            "sku": "L04",
+            "cantidad": 6,
+            "precio_unitario": 216.0,
+            "descuento_pct": 3,
+            "subtotal": 1257.12
+          }
+        ],
+        "total": 5389.92,
+        "fecha_entrega": "2026-11-27",
+        "sustituciones": [
+          {
+            "sku_solicitado": "L05",
+            "sku_entregado": "L04",
+            "cantidad": 6
+          }
+        ],
+        "pendientes": [],
+        "motivos_revision": [
+          "credito_excedido"
+        ],
+        "mensaje_cliente": "¡Gracias por su pedido! Un asesor lo revisará y le confirmará los detalles."
+      }
+    },
+    {
+      "id": "D053",
+      "tipo": "audio",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 11.566818606001107,
+      "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens_entrada": 3956,
+      "tokens_salida": 1612,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "requiere_revision",
+        "lineas": [
+          {
+            "sku": "L02",
+            "cantidad": 3,
+            "precio_unitario": 200.0,
+            "descuento_pct": 0,
+            "subtotal": 600.0
+          },
+          {
+            "sku": "A16",
+            "cantidad": 10,
+            "precio_unitario": 384.0,
+            "descuento_pct": 4,
+            "subtotal": 3686.4
+          }
+        ],
+        "total": 4286.4,
+        "fecha_entrega": "2026-12-07",
+        "sustituciones": [],
+        "pendientes": [
+          {
+            "motivo": "producto_ambiguo",
+            "texto": "juguitos",
+            "opciones": [
+              "B09",
+              "B10"
+            ]
+          }
+        ],
+        "motivos_revision": [
+          "producto_ambiguo"
+        ]
+      },
+      "obtenido": {
+        "estado": "requiere_revision",
+        "lineas": [
+          {
+            "sku": "L02",
+            "cantidad": 3,
+            "precio_unitario": 200.0,
+            "descuento_pct": 0,
+            "subtotal": 600.0
+          },
+          {
+            "sku": "A16",
+            "cantidad": 10,
+            "precio_unitario": 384.0,
+            "descuento_pct": 4,
+            "subtotal": 3686.4
+          }
+        ],
+        "total": 4286.4,
+        "fecha_entrega": "2026-12-07",
+        "sustituciones": [],
+        "pendientes": [
+          {
+            "motivo": "producto_ambiguo",
+            "texto": "juguitos",
+            "opciones": [
+              "B09",
+              "B10"
+            ]
+          }
+        ],
+        "motivos_revision": [
+          "producto_ambiguo"
+        ],
+        "mensaje_cliente": "¡Gracias por su pedido! Un asesor lo revisará y le confirmará los detalles."
+      }
+    },
+    {
+      "id": "D039",
+      "tipo": "no_existe",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 18.642699276000712,
+      "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens_entrada": 3927,
+      "tokens_salida": 2130,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": false,
+        "lineas": false,
+        "total": false,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": false,
+        "motivos_revision": false,
+        "exactitud_global": false,
+        "texto_pendientes": false
+      },
+      "esperado": {
+        "estado": "requiere_revision",
+        "lineas": [
+          {
+            "sku": "L06",
+            "cantidad": 5,
+            "precio_unitario": 180.0,
+            "descuento_pct": 0,
+            "subtotal": 900.0
+          },
+          {
+            "sku": "A11",
+            "cantidad": 6,
+            "precio_unitario": 75.0,
+            "descuento_pct": 2,
+            "subtotal": 441.0
+          }
+        ],
+        "total": 1341.0,
+        "fecha_entrega": "2026-11-28",
+        "sustituciones": [],
+        "pendientes": [
+          {
+            "motivo": "producto_no_existe",
+            "texto": "velas",
+            "opciones": []
+          }
+        ],
+        "motivos_revision": [
+          "producto_no_existe"
+        ]
+      },
+      "obtenido": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "L06",
+            "cantidad": 10,
+            "precio_unitario": 180.0,
+            "descuento_pct": 3,
+            "subtotal": 1746.0
+          },
+          {
+            "sku": "A11",
+            "cantidad": 6,
+            "precio_unitario": 75.0,
+            "descuento_pct": 2,
+            "subtotal": 441.0
+          }
+        ],
+        "total": 2187.0,
+        "fecha_entrega": "2026-11-28",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "¡Gracias por su pedido! Está confirmado para el 28/11/2026."
+      }
+    },
+    {
+      "id": "D040",
+      "tipo": "habitual",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 17.961429825998493,
+      "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens_entrada": 3933,
+      "tokens_salida": 2141,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": false,
+        "total": false,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": false,
+        "motivos_revision": false,
+        "exactitud_global": false,
+        "texto_pendientes": false
+      },
+      "esperado": {
+        "estado": "requiere_revision",
+        "lineas": [
+          {
+            "sku": "L01",
+            "cantidad": 3,
+            "precio_unitario": 264.0,
+            "descuento_pct": 0,
+            "subtotal": 792.0
+          },
+          {
+            "sku": "P01",
+            "cantidad": 4,
+            "precio_unitario": 168.0,
+            "descuento_pct": 0,
+            "subtotal": 672.0
+          },
+          {
+            "sku": "L06",
+            "cantidad": 2,
+            "precio_unitario": 180.0,
+            "descuento_pct": 0,
+            "subtotal": 360.0
+          }
+        ],
+        "total": 1824.0,
+        "fecha_entrega": "2026-11-26",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [
+          "credito_excedido"
+        ]
+      },
+      "obtenido": {
+        "estado": "requiere_revision",
+        "lineas": [
+          {
+            "sku": "L01",
+            "cantidad": 3,
+            "precio_unitario": 264.0,
+            "descuento_pct": 0,
+            "subtotal": 792.0
+          },
+          {
+            "sku": "P01",
+            "cantidad": 4,
+            "precio_unitario": 168.0,
+            "descuento_pct": 0,
+            "subtotal": 672.0
+          }
+        ],
+        "total": 1464.0,
+        "fecha_entrega": "2026-11-26",
+        "sustituciones": [],
+        "pendientes": [
+          {
+            "motivo": "cantidad_no_convertible",
+            "texto": "2 lavaplatos brillo",
+            "opciones": [
+              "L06"
+            ]
+          }
+        ],
+        "motivos_revision": [
+          "cantidad_no_convertible",
+          "credito_excedido"
+        ],
+        "mensaje_cliente": "¡Gracias por su pedido! Un asesor lo revisará y le confirmará los detalles."
+      }
+    },
+    {
+      "id": "D076",
+      "tipo": "varios_mensajes",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 18.03180429999884,
+      "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens_entrada": 3960,
+      "tokens_salida": 2165,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "A02",
+            "cantidad": 6,
+            "precio_unitario": 480.0,
+            "descuento_pct": 2,
+            "subtotal": 2822.4
+          },
+          {
+            "sku": "B05",
+            "cantidad": 1,
+            "precio_unitario": 132.0,
+            "descuento_pct": 0,
+            "subtotal": 132.0
+          }
+        ],
+        "total": 2954.4,
+        "fecha_entrega": "2026-12-12",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "A02",
+            "cantidad": 6,
+            "precio_unitario": 480.0,
+            "descuento_pct": 2,
+            "subtotal": 2822.4
+          },
+          {
+            "sku": "B05",
+            "cantidad": 1,
+            "precio_unitario": 132.0,
+            "descuento_pct": 0,
+            "subtotal": 132.0
+          }
+        ],
+        "total": 2954.4,
+        "fecha_entrega": "2026-12-12",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "¡Gracias por su pedido! Está confirmado para el 12/12/2026."
+      }
+    },
+    {
+      "id": "D084",
+      "tipo": "unidades",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 14.85923359699882,
+      "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens_entrada": 3944,
+      "tokens_salida": 832,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "L03",
+            "cantidad": 1,
+            "precio_unitario": 108.0,
+            "descuento_pct": 0,
+            "subtotal": 108.0
+          },
+          {
+            "sku": "A09",
+            "cantidad": 2,
+            "precio_unitario": 96.0,
+            "descuento_pct": 0,
+            "subtotal": 192.0
+          }
+        ],
+        "total": 300.0,
+        "fecha_entrega": "2026-11-30",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "L03",
+            "cantidad": 1,
+            "precio_unitario": 108.0,
+            "descuento_pct": 0,
+            "subtotal": 108.0
+          },
+          {
+            "sku": "A09",
+            "cantidad": 2,
+            "precio_unitario": 96.0,
+            "descuento_pct": 0,
+            "subtotal": 192.0
+          }
+        ],
+        "total": 300.0,
+        "fecha_entrega": "2026-11-30",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "¡Gracias por su pedido! Está confirmado para el 30/11/2026."
+      }
+    },
+    {
+      "id": "D080",
+      "tipo": "varios_mensajes",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 12.013824154999384,
+      "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens_entrada": 3928,
+      "tokens_salida": 1620,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "B05",
+            "cantidad": 1,
+            "precio_unitario": 132.0,
+            "descuento_pct": 0,
+            "subtotal": 132.0
+          },
+          {
+            "sku": "B09",
+            "cantidad": 1,
+            "precio_unitario": 96.0,
+            "descuento_pct": 0,
+            "subtotal": 96.0
+          },
+          {
+            "sku": "L03",
+            "cantidad": 3,
+            "precio_unitario": 108.0,
+            "descuento_pct": 0,
+            "subtotal": 324.0
+          },
+          {
+            "sku": "P03",
+            "cantidad": 3,
+            "precio_unitario": 144.0,
+            "descuento_pct": 0,
+            "subtotal": 432.0
+          },
+          {
+            "sku": "A06",
+            "cantidad": 1,
+            "precio_unitario": 228.0,
+            "descuento_pct": 0,
+            "subtotal": 228.0
+          }
+        ],
+        "total": 1212.0,
+        "fecha_entrega": "2026-11-26",
+        "sustituciones": [
+          {
+            "sku_solicitado": "B10",
+            "sku_entregado": "B09",
+            "cantidad": 1
+          }
+        ],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "B05",
+            "cantidad": 1,
+            "precio_unitario": 132.0,
+            "descuento_pct": 0,
+            "subtotal": 132.0
+          },
+          {
+            "sku": "B09",
+            "cantidad": 1,
+            "precio_unitario": 96.0,
+            "descuento_pct": 0,
+            "subtotal": 96.0
+          },
+          {
+            "sku": "L03",
+            "cantidad": 3,
+            "precio_unitario": 108.0,
+            "descuento_pct": 0,
+            "subtotal": 324.0
+          },
+          {
+            "sku": "P03",
+            "cantidad": 3,
+            "precio_unitario": 144.0,
+            "descuento_pct": 0,
+            "subtotal": 432.0
+          },
+          {
+            "sku": "A06",
+            "cantidad": 1,
+            "precio_unitario": 228.0,
+            "descuento_pct": 0,
+            "subtotal": 228.0
+          }
+        ],
+        "total": 1212.0,
+        "fecha_entrega": "2026-11-26",
+        "sustituciones": [
+          {
+            "sku_solicitado": "B10",
+            "sku_entregado": "B09",
+            "cantidad": 1
+          }
+        ],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "¡Gracias por su pedido! Está confirmado para el 26/11/2026."
+      }
+    },
+    {
+      "id": "D066",
+      "tipo": "fuera_de_alcance",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 3.5474134090000007,
+      "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens_entrada": 3943,
+      "tokens_salida": 341,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "fuera_de_alcance",
+        "lineas": [],
+        "total": 0.0,
+        "fecha_entrega": null,
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": {
+        "estado": "fuera_de_alcance",
+        "lineas": [],
+        "total": 0.0,
+        "fecha_entrega": null,
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "¡Gracias por escribirnos! Quedamos a la orden."
+      }
+    },
+    {
+      "id": "D065",
+      "tipo": "unidades",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 8.459709851000298,
+      "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens_entrada": 3951,
+      "tokens_salida": 1102,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "B09",
+            "cantidad": 10,
+            "precio_unitario": 96.0,
+            "descuento_pct": 3,
+            "subtotal": 931.2
+          },
+          {
+            "sku": "B12",
+            "cantidad": 3,
+            "precio_unitario": 84.0,
+            "descuento_pct": 0,
+            "subtotal": 252.0
+          },
+          {
+            "sku": "A02",
+            "cantidad": 5,
+            "precio_unitario": 480.0,
+            "descuento_pct": 2,
+            "subtotal": 2352.0
+          }
+        ],
+        "total": 3535.2,
+        "fecha_entrega": "2026-11-30",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "B09",
+            "cantidad": 10,
+            "precio_unitario": 96.0,
+            "descuento_pct": 3,
+            "subtotal": 931.2
+          },
+          {
+            "sku": "B12",
+            "cantidad": 3,
+            "precio_unitario": 84.0,
+            "descuento_pct": 0,
+            "subtotal": 252.0
+          },
+          {
+            "sku": "A02",
+            "cantidad": 5,
+            "precio_unitario": 480.0,
+            "descuento_pct": 2,
+            "subtotal": 2352.0
+          }
+        ],
+        "total": 3535.2,
+        "fecha_entrega": "2026-11-30",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "¡Gracias por su pedido! Está confirmado para el 30/11/2026."
+      }
+    },
+    {
+      "id": "D027",
+      "tipo": "agotado",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 12.822783338999216,
+      "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens_entrada": 3943,
+      "tokens_salida": 1796,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": false
+      },
+      "esperado": {
+        "estado": "requiere_revision",
+        "lineas": [
+          {
+            "sku": "A06",
+            "cantidad": 2,
+            "precio_unitario": 228.0,
+            "descuento_pct": 0,
+            "subtotal": 456.0
+          }
+        ],
+        "total": 456.0,
+        "fecha_entrega": "2026-11-24",
+        "sustituciones": [],
+        "pendientes": [
+          {
+            "motivo": "agotado_sin_sustituto",
+            "texto": "Galletas Dulcitas Chocolate",
+            "opciones": [
+              "S02"
+            ]
+          }
+        ],
+        "motivos_revision": [
+          "agotado_sin_sustituto"
+        ]
+      },
+      "obtenido": {
+        "estado": "requiere_revision",
+        "lineas": [
+          {
+            "sku": "A06",
+            "cantidad": 2,
+            "precio_unitario": 228.0,
+            "descuento_pct": 0,
+            "subtotal": 456.0
+          }
+        ],
+        "total": 456.0,
+        "fecha_entrega": "2026-11-24",
+        "sustituciones": [],
+        "pendientes": [
+          {
+            "motivo": "agotado_sin_sustituto",
+            "texto": "dulcitas chocolate",
+            "opciones": [
+              "S02"
+            ]
+          }
+        ],
+        "motivos_revision": [
+          "agotado_sin_sustituto"
+        ],
+        "mensaje_cliente": "¡Gracias por su pedido! Un asesor lo revisará y le confirmará los detalles."
+      }
+    },
+    {
+      "id": "D023",
+      "tipo": "credito",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 9.67361512899879,
+      "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens_entrada": 3943,
+      "tokens_salida": 1261,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "requiere_revision",
+        "lineas": [
+          {
+            "sku": "B12",
+            "cantidad": 2,
+            "precio_unitario": 84.0,
+            "descuento_pct": 0,
+            "subtotal": 168.0
+          },
+          {
+            "sku": "L06",
+            "cantidad": 3,
+            "precio_unitario": 180.0,
+            "descuento_pct": 0,
+            "subtotal": 540.0
+          },
+          {
+            "sku": "S03",
+            "cantidad": 4,
+            "precio_unitario": 35.0,
+            "descuento_pct": 0,
+            "subtotal": 140.0
+          }
+        ],
+        "total": 848.0,
+        "fecha_entrega": "2026-11-26",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [
+          "credito_excedido"
+        ]
+      },
+      "obtenido": {
+        "estado": "requiere_revision",
+        "lineas": [
+          {
+            "sku": "B12",
+            "cantidad": 2,
+            "precio_unitario": 84.0,
+            "descuento_pct": 0,
+            "subtotal": 168.0
+          },
+          {
+            "sku": "L06",
+            "cantidad": 3,
+            "precio_unitario": 180.0,
+            "descuento_pct": 0,
+            "subtotal": 540.0
+          },
+          {
+            "sku": "S03",
+            "cantidad": 4,
+            "precio_unitario": 35.0,
+            "descuento_pct": 0,
+            "subtotal": 140.0
+          }
+        ],
+        "total": 848.0,
+        "fecha_entrega": "2026-11-26",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [
+          "credito_excedido"
+        ],
+        "mensaje_cliente": "¡Gracias por su pedido! Un asesor lo revisará y le confirmará los detalles."
+      }
+    },
+    {
+      "id": "D047",
+      "tipo": "varios_mensajes",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 10.041192802000296,
+      "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens_entrada": 3936,
+      "tokens_salida": 1357,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "A06",
+            "cantidad": 4,
+            "precio_unitario": 228.0,
+            "descuento_pct": 0,
+            "subtotal": 912.0
+          },
+          {
+            "sku": "B09",
+            "cantidad": 3,
+            "precio_unitario": 96.0,
+            "descuento_pct": 0,
+            "subtotal": 288.0
+          },
+          {
+            "sku": "A08",
+            "cantidad": 1,
+            "precio_unitario": 180.0,
+            "descuento_pct": 0,
+            "subtotal": 180.0
+          },
+          {
+            "sku": "L06",
+            "cantidad": 2,
+            "precio_unitario": 180.0,
+            "descuento_pct": 0,
+            "subtotal": 360.0
+          }
+        ],
+        "total": 1740.0,
+        "fecha_entrega": "2026-12-08",
+        "sustituciones": [
+          {
+            "sku_solicitado": "A07",
+            "sku_entregado": "A06",
+            "cantidad": 1
+          },
+          {
+            "sku_solicitado": "B10",
+            "sku_entregado": "B09",
+            "cantidad": 3
+          }
+        ],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "A06",
+            "cantidad": 4,
+            "precio_unitario": 228.0,
+            "descuento_pct": 0,
+            "subtotal": 912.0
+          },
+          {
+            "sku": "B09",
+            "cantidad": 3,
+            "precio_unitario": 96.0,
+            "descuento_pct": 0,
+            "subtotal": 288.0
+          },
+          {
+            "sku": "A08",
+            "cantidad": 1,
+            "precio_unitario": 180.0,
+            "descuento_pct": 0,
+            "subtotal": 180.0
+          },
+          {
+            "sku": "L06",
+            "cantidad": 2,
+            "precio_unitario": 180.0,
+            "descuento_pct": 0,
+            "subtotal": 360.0
+          }
+        ],
+        "total": 1740.0,
+        "fecha_entrega": "2026-12-08",
+        "sustituciones": [
+          {
+            "sku_solicitado": "A07",
+            "sku_entregado": "A06",
+            "cantidad": 1
+          },
+          {
+            "sku_solicitado": "B10",
+            "sku_entregado": "B09",
+            "cantidad": 3
+          }
+        ],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "¡Gracias por su pedido! Está confirmado para el 08/12/2026."
+      }
+    },
+    {
+      "id": "D070",
+      "tipo": "correccion",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 18.31940387800023,
+      "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens_entrada": 3986,
+      "tokens_salida": 2545,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": false,
+        "lineas": false,
+        "total": false,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": false,
+        "motivos_revision": false,
+        "exactitud_global": false,
+        "texto_pendientes": false
+      },
+      "esperado": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "A14",
+            "cantidad": 1,
+            "precio_unitario": 156.0,
+            "descuento_pct": 0,
+            "subtotal": 156.0
+          },
+          {
+            "sku": "A06",
+            "cantidad": 12,
+            "precio_unitario": 228.0,
+            "descuento_pct": 4,
+            "subtotal": 2626.56
+          },
+          {
+            "sku": "S05",
+            "cantidad": 6,
+            "precio_unitario": 48.0,
+            "descuento_pct": 0,
+            "subtotal": 288.0
+          }
+        ],
+        "total": 3070.56,
+        "fecha_entrega": "2026-12-14",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": {
+        "estado": "requiere_revision",
+        "lineas": [
+          {
+            "sku": "A14",
+            "cantidad": 1,
+            "precio_unitario": 156.0,
+            "descuento_pct": 0,
+            "subtotal": 156.0
+          },
+          {
+            "sku": "A06",
+            "cantidad": 12,
+            "precio_unitario": 228.0,
+            "descuento_pct": 4,
+            "subtotal": 2626.56
+          }
+        ],
+        "total": 2782.56,
+        "fecha_entrega": "2026-12-14",
+        "sustituciones": [],
+        "pendientes": [
+          {
+            "motivo": "cantidad_no_convertible",
+            "texto": "de papitas doradas son 6",
+            "opciones": [
+              "S05"
+            ]
+          }
+        ],
+        "motivos_revision": [
+          "cantidad_no_convertible"
+        ],
+        "mensaje_cliente": "¡Gracias por su pedido! Un asesor lo revisará y le confirmará los detalles."
+      }
+    },
+    {
+      "id": "D074",
+      "tipo": "unidades",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 14.604904005000208,
+      "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens_entrada": 3962,
+      "tokens_salida": 1803,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "A11",
+            "cantidad": 5,
+            "precio_unitario": 75.0,
+            "descuento_pct": 2,
+            "subtotal": 367.5
+          },
+          {
+            "sku": "L01",
+            "cantidad": 2,
+            "precio_unitario": 264.0,
+            "descuento_pct": 0,
+            "subtotal": 528.0
+          },
+          {
+            "sku": "L02",
+            "cantidad": 4,
+            "precio_unitario": 200.0,
+            "descuento_pct": 0,
+            "subtotal": 800.0
+          }
+        ],
+        "total": 1695.5,
+        "fecha_entrega": "2026-11-28",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "A11",
+            "cantidad": 5,
+            "precio_unitario": 75.0,
+            "descuento_pct": 2,
+            "subtotal": 367.5
+          },
+          {
+            "sku": "L01",
+            "cantidad": 2,
+            "precio_unitario": 264.0,
+            "descuento_pct": 0,
+            "subtotal": 528.0
+          },
+          {
+            "sku": "L02",
+            "cantidad": 4,
+            "precio_unitario": 200.0,
+            "descuento_pct": 0,
+            "subtotal": 800.0
+          }
+        ],
+        "total": 1695.5,
+        "fecha_entrega": "2026-11-28",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "¡Gracias por su pedido! Está confirmado para el 28/11/2026."
+      }
+    },
+    {
+      "id": "D028",
+      "tipo": "ambiguo",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 21.475104216000545,
+      "modelo_devuelto": "nvidia/nemotron-3.5-super-vl:free",
+      "tokens_entrada": 3945,
+      "tokens_salida": 2001,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "requiere_revision",
+        "lineas": [
+          {
+            "sku": "A08",
+            "cantidad": 5,
+            "precio_unitario": 180.0,
+            "descuento_pct": 2,
+            "subtotal": 882.0
+          }
+        ],
+        "total": 882.0,
+        "fecha_entrega": "2026-12-07",
+        "sustituciones": [],
+        "pendientes": [
+          {
+            "motivo": "producto_ambiguo",
+            "texto": "naranjitas",
+            "opciones": [
+              "B04",
+              "B05"
+            ]
+          }
+        ],
+        "motivos_revision": [
+          "producto_ambiguo"
+        ]
+      },
+      "obtenido": {
+        "estado": "requiere_revision",
+        "lineas": [
+          {
+            "sku": "A08",
+            "cantidad": 5,
+            "precio_unitario": 180.0,
+            "descuento_pct": 2,
+            "subtotal": 882.0
+          }
+        ],
+        "total": 882.0,
+        "fecha_entrega": "2026-12-07",
+        "sustituciones": [],
+        "pendientes": [
+          {
+            "motivo": "producto_ambiguo",
+            "texto": "naranjitas",
+            "opciones": [
+              "B04",
+              "B05"
+            ]
+          }
+        ],
+        "motivos_revision": [
+          "producto_ambiguo"
+        ],
+        "mensaje_cliente": "¡Gracias por su pedido! Un asesor lo revisará y le confirmará los detalles."
+      }
+    }
+  ]
+}

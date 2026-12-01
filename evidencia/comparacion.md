@@ -2,7 +2,7 @@
 
 Evaluación del 30 de noviembre de 2026 con `nvidia/nemotron-3.5-super-vl:free` y `liquid/lfm-3-1.7b:free`. Se configuró para ambos la misma [muestra fija](../evaluacion/muestra.json), con 10 casos docentes y cinco propios para respetar la cuota gratuita. La muestra deja fuera 74 de los 84 casos publicados. Liquid se evaluó parcialmente en dos ejecuciones.
 
-## Resultados consolidados
+## Comparación inicial entre NVIDIA y Liquid
 
 La exactitud global exige coincidencia de estado, líneas completas, total, fecha, sustituciones, pendientes y motivos de revisión. La coincidencia textual de pendientes se reporta por separado. El consolidado conserva cada intento por identificador, incluye los fallos en el denominador y muestra por separado los casos sin intentar. Si hubiera dos intentos para un caso, se calificaría el más reciente y se conservaría el anterior. En esta evaluación cada caso intentado se ejecutó una sola vez por modelo.
 
@@ -36,7 +36,18 @@ La latencia mide el flujo completo de cada intento, incluidos los fallos, y excl
 - **Diagnóstico de D052:** la [traza original](http://127.0.0.1:5000/#/experiments/0/traces/tr-f0f6beaf7d2cc1055627cf11656c247c) y el informe registran «El intérprete no está disponible» tras 0,219 s, sin respuesta estructurada ni metadatos del modelo. El adaptador convierte errores de conexión y varios estados del proveedor (401, 402, 403, 404, 429 y 5xx) en ese mismo error. Los registros conservados no incluyen el estado remoto ni la excepción de transporte. Para D052 y D073, la causa exacta sigue indeterminada.
 - **NVIDIA:** 15 respuestas y 15 aciertos. D073 tardó 78,612 s.
 
-En la evaluación original había 46 solicitudes gratuitas disponibles. Había 26 antes de continuar y 25 en la consulta final. Se intentaron 23 solicitudes en total, dos en la continuación, sin reintentos automáticos ni fallback. El contador de cuota subió en uno durante la continuación. OpenRouter reportó USD 0 en las 21 respuestas con metadatos y USD 0 de uso diario. Los dos intentos fallidos quedaron sin datos de costo ni tokens.
+En la evaluación original había 46 solicitudes gratuitas disponibles. Había 26 antes de continuar Liquid y 25 al cerrar esa etapa. Se intentaron 23 solicitudes, dos en la continuación, sin reintentos automáticos ni fallback. El contador de cuota subió en uno durante la continuación. OpenRouter reportó USD 0 en las 21 respuestas con metadatos y USD 0 de uso diario. Los dos intentos fallidos quedaron sin datos de costo ni tokens.
+
+## Evaluación ampliada de NVIDIA
+
+| Alcance de NVIDIA | Exactitud global | Respuestas |
+|---|---:|---:|
+| Ocho casos comunes con Liquid | 8/8 | 8/8 |
+| Muestra formal original | 15/15 (100 %) | 15/15 |
+| Muestra ampliada | 12/15 (80 %) | 15/15 |
+| Consolidado de las dos muestras de NVIDIA | 27/30 (90 %) | 30/30 |
+
+La ampliación usó 15 casos docentes adicionales y se ejecutó exclusivamente con NVIDIA. Detectó tres errores en el manejo de productos inexistentes y de cantidades en pedidos habituales o corregidos. En los ocho casos comunes de la evaluación inicial, Liquid obtuvo 4/8. Se mantiene NVIDIA como modelo final por su desempeño en esos casos comunes y las 30 respuestas obtenidas en su evaluación formal. La cuota bajó de 25 a 10 solicitudes gratuitas y OpenRouter reportó USD 0 en la ampliación. [Informe de la ampliación](evaluacion-ampliada-nvidia.md) · [Consolidado de NVIDIA](evaluacion-nvidia-consolidada.json) · [Captura de la ejecución ampliada](mlflow-evaluacion-ampliada.png)
 
 ## Evidencia
 

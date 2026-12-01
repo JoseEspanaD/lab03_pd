@@ -1,0 +1,781 @@
+{
+  "modelo": "nvidia/nemotron-3.5-super-vl:free",
+  "fuentes": {
+    "original": "evaluacion-274c889ec2a84da4bb0d88579e4c98ee.json",
+    "ampliada": "evaluacion-d5d60e10afa04a39be04929fdf47283b.json"
+  },
+  "muestra_ampliada": "evaluacion/muestra_ampliada_nvidia.json",
+  "ampliada_programados": [
+    "D032",
+    "D053",
+    "D039",
+    "D040",
+    "D076",
+    "D084",
+    "D080",
+    "D066",
+    "D065",
+    "D027",
+    "D023",
+    "D047",
+    "D070",
+    "D074",
+    "D028"
+  ],
+  "ampliada_sin_intentar": [],
+  "metricas": {
+    "original": {
+      "casos": 15,
+      "errores": 0,
+      "latencia_media_s": 17.869176309666727,
+      "latencia_p95_s": 43.26689336449981,
+      "tasa_estado": 1,
+      "tasa_lineas": 1,
+      "tasa_total": 1,
+      "tasa_fecha_entrega": 1,
+      "tasa_sustituciones": 1,
+      "tasa_pendientes": 1,
+      "tasa_motivos_revision": 1,
+      "tasa_exactitud_global": 1,
+      "tasa_texto_pendientes": 1,
+      "casos_con_pendientes": 2,
+      "tasa_texto_en_casos_con_pendientes": 1,
+      "tokens_entrada_conocidos": 59331.0,
+      "tokens_entrada_desconocidos_casos": 0,
+      "tokens_salida_conocidos": 23738.0,
+      "tokens_salida_desconocidos_casos": 0,
+      "costo_usd_conocidos": 0.0,
+      "costo_usd_desconocidos_casos": 0
+    },
+    "ampliada": {
+      "casos": 15,
+      "errores": 0,
+      "latencia_media_s": 13.573407254599806,
+      "latencia_p95_s": 19.492420758000662,
+      "tasa_estado": 0.8666666666666667,
+      "tasa_lineas": 0.8,
+      "tasa_total": 0.8,
+      "tasa_fecha_entrega": 1,
+      "tasa_sustituciones": 1,
+      "tasa_pendientes": 0.8,
+      "tasa_motivos_revision": 0.8,
+      "tasa_exactitud_global": 0.8,
+      "tasa_texto_pendientes": 0.7333333333333333,
+      "casos_con_pendientes": 6,
+      "tasa_texto_en_casos_con_pendientes": 0.3333333333333333,
+      "tokens_entrada_conocidos": 59229.0,
+      "tokens_entrada_desconocidos_casos": 0,
+      "tokens_salida_conocidos": 23865.0,
+      "tokens_salida_desconocidos_casos": 0,
+      "costo_usd_conocidos": 0.0,
+      "costo_usd_desconocidos_casos": 0
+    },
+    "consolidada": {
+      "casos": 30,
+      "errores": 0,
+      "latencia_media_s": 15.721291782133267,
+      "latencia_p95_s": 25.469128624099902,
+      "tasa_estado": 0.9333333333333333,
+      "tasa_lineas": 0.9,
+      "tasa_total": 0.9,
+      "tasa_fecha_entrega": 1,
+      "tasa_sustituciones": 1,
+      "tasa_pendientes": 0.9,
+      "tasa_motivos_revision": 0.9,
+      "tasa_exactitud_global": 0.9,
+      "tasa_texto_pendientes": 0.8666666666666667,
+      "casos_con_pendientes": 8,
+      "tasa_texto_en_casos_con_pendientes": 0.5,
+      "tokens_entrada_conocidos": 118560.0,
+      "tokens_entrada_desconocidos_casos": 0,
+      "tokens_salida_conocidos": 47603.0,
+      "tokens_salida_desconocidos_casos": 0,
+      "costo_usd_conocidos": 0.0,
+      "costo_usd_desconocidos_casos": 0
+    }
+  },
+  "clasificacion": {
+    "original": {
+      "correctos": [
+        "D002",
+        "D006",
+        "D009",
+        "D025",
+        "D038",
+        "D052",
+        "D056",
+        "D073",
+        "D079",
+        "D082",
+        "P001",
+        "P002",
+        "P003",
+        "P004",
+        "P005"
+      ],
+      "incorrectos": [],
+      "fallidos": []
+    },
+    "ampliada": {
+      "correctos": [
+        "D032",
+        "D053",
+        "D076",
+        "D084",
+        "D080",
+        "D066",
+        "D065",
+        "D027",
+        "D023",
+        "D047",
+        "D074",
+        "D028"
+      ],
+      "incorrectos": [
+        "D039",
+        "D040",
+        "D070"
+      ],
+      "fallidos": []
+    },
+    "consolidada": {
+      "correctos": [
+        "D002",
+        "D006",
+        "D009",
+        "D025",
+        "D038",
+        "D052",
+        "D056",
+        "D073",
+        "D079",
+        "D082",
+        "P001",
+        "P002",
+        "P003",
+        "P004",
+        "P005",
+        "D032",
+        "D053",
+        "D076",
+        "D084",
+        "D080",
+        "D066",
+        "D065",
+        "D027",
+        "D023",
+        "D047",
+        "D074",
+        "D028"
+      ],
+      "incorrectos": [
+        "D039",
+        "D040",
+        "D070"
+      ],
+      "fallidos": []
+    }
+  },
+  "casos": {
+    "D002": {
+      "evaluacion": "original",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 3.9074303730012616,
+      "tokens_entrada": 3936,
+      "tokens_salida": 375,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D006": {
+      "evaluacion": "original",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 8.576913979999517,
+      "tokens_entrada": 3909,
+      "tokens_salida": 934,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D009": {
+      "evaluacion": "original",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 22.23037178300001,
+      "tokens_entrada": 3970,
+      "tokens_salida": 2746,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D025": {
+      "evaluacion": "original",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 9.184819582000273,
+      "tokens_entrada": 3947,
+      "tokens_salida": 1135,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D038": {
+      "evaluacion": "original",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 4.089645584999744,
+      "tokens_entrada": 3953,
+      "tokens_salida": 273,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D052": {
+      "evaluacion": "original",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 7.767896031000419,
+      "tokens_entrada": 3934,
+      "tokens_salida": 942,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D056": {
+      "evaluacion": "original",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 9.11633656000049,
+      "tokens_entrada": 3966,
+      "tokens_salida": 1118,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D073": {
+      "evaluacion": "original",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 78.6119298499998,
+      "tokens_entrada": 3996,
+      "tokens_salida": 3397,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D079": {
+      "evaluacion": "original",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 18.889646341000116,
+      "tokens_entrada": 3956,
+      "tokens_salida": 1873,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D082": {
+      "evaluacion": "original",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 19.972932327998933,
+      "tokens_entrada": 3941,
+      "tokens_salida": 2353,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "P001": {
+      "evaluacion": "original",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 10.063832108000497,
+      "tokens_entrada": 3948,
+      "tokens_salida": 1374,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "P002": {
+      "evaluacion": "original",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 21.621909088000393,
+      "tokens_entrada": 3983,
+      "tokens_salida": 957,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "P003": {
+      "evaluacion": "original",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 28.119020584999816,
+      "tokens_entrada": 3966,
+      "tokens_salida": 2622,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "P004": {
+      "evaluacion": "original",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 15.602391631999126,
+      "tokens_entrada": 3963,
+      "tokens_salida": 2240,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "P005": {
+      "evaluacion": "original",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 10.282568819000517,
+      "tokens_entrada": 3963,
+      "tokens_salida": 1399,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D032": {
+      "evaluacion": "ampliada",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 11.581172430000152,
+      "tokens_entrada": 3972,
+      "tokens_salida": 1159,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D053": {
+      "evaluacion": "ampliada",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 11.566818606001107,
+      "tokens_entrada": 3956,
+      "tokens_salida": 1612,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D039": {
+      "evaluacion": "ampliada",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 18.642699276000712,
+      "tokens_entrada": 3927,
+      "tokens_salida": 2130,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": false,
+        "lineas": false,
+        "total": false,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": false,
+        "motivos_revision": false,
+        "exactitud_global": false,
+        "texto_pendientes": false
+      }
+    },
+    "D040": {
+      "evaluacion": "ampliada",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 17.961429825998493,
+      "tokens_entrada": 3933,
+      "tokens_salida": 2141,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": false,
+        "total": false,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": false,
+        "motivos_revision": false,
+        "exactitud_global": false,
+        "texto_pendientes": false
+      }
+    },
+    "D076": {
+      "evaluacion": "ampliada",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 18.03180429999884,
+      "tokens_entrada": 3960,
+      "tokens_salida": 2165,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D084": {
+      "evaluacion": "ampliada",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 14.85923359699882,
+      "tokens_entrada": 3944,
+      "tokens_salida": 832,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D080": {
+      "evaluacion": "ampliada",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 12.013824154999384,
+      "tokens_entrada": 3928,
+      "tokens_salida": 1620,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D066": {
+      "evaluacion": "ampliada",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 3.5474134090000007,
+      "tokens_entrada": 3943,
+      "tokens_salida": 341,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D065": {
+      "evaluacion": "ampliada",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 8.459709851000298,
+      "tokens_entrada": 3951,
+      "tokens_salida": 1102,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D027": {
+      "evaluacion": "ampliada",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 12.822783338999216,
+      "tokens_entrada": 3943,
+      "tokens_salida": 1796,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": false
+      }
+    },
+    "D023": {
+      "evaluacion": "ampliada",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 9.67361512899879,
+      "tokens_entrada": 3943,
+      "tokens_salida": 1261,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D047": {
+      "evaluacion": "ampliada",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 10.041192802000296,
+      "tokens_entrada": 3936,
+      "tokens_salida": 1357,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D070": {
+      "evaluacion": "ampliada",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 18.31940387800023,
+      "tokens_entrada": 3986,
+      "tokens_salida": 2545,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": false,
+        "lineas": false,
+        "total": false,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": false,
+        "motivos_revision": false,
+        "exactitud_global": false,
+        "texto_pendientes": false
+      }
+    },
+    "D074": {
+      "evaluacion": "ampliada",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 14.604904005000208,
+      "tokens_entrada": 3962,
+      "tokens_salida": 1803,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    },
+    "D028": {
+      "evaluacion": "ampliada",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 21.475104216000545,
+      "tokens_entrada": 3945,
+      "tokens_salida": 2001,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      }
+    }
+  }
+}
