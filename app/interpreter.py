@@ -115,7 +115,7 @@ def crear_interprete(datos: DatosPedidos, *, modelo_id: str | None = None) -> In
         except APIConnectionError:
             raise InterpreteNoDisponible from None
         except APIStatusError as exc:
-            if exc.status_code in (401, 402, 403, 429, 503):
+            if exc.status_code in (401, 402, 403, 404, 429) or exc.status_code >= 500:
                 raise InterpreteNoDisponible from None
             raise ErrorInterpretacion from None
         except (OpenAIError, ValueError, IndexError, KeyError, TypeError):

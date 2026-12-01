@@ -15,7 +15,7 @@ from dotenv import load_dotenv
 
 from app.data import cargar_datos
 from app.interpreter import crear_interprete, modelo_configurado
-from app.observabilidad import redactar_credenciales
+from app.observabilidad import configurar_mlflow, redactar_credenciales, registrar_traza
 from app.pedidos import procesar_pedido
 from app.schemas import SolicitudPedido
 
@@ -69,11 +69,13 @@ def calificar(esperado, obtenido):
     return resultados
 
 
-def evaluar_casos(casos, datos, interpretar, *, intervalo_s=0):
+def evaluar_casos(casos, datos, interpretar, *, intervalo_s=0, modelo_traza=None):
     entradas = [(caso, SolicitudPedido.model_validate(caso["entrada"])) for caso in casos]
     resultados = []
     for caso, solicitud in entradas:
         resultado = procesar_pedido(solicitud, datos, interpretar)
+        if modelo_traza is not None:
+            registrar_traza(solicitud, modelo_traza, resultado)
         obtenido = resultado.respuesta.model_dump(mode="json") if resultado.respuesta else None
         resultados.append({
             "id": caso["id"], "tipo": caso["tipo"], "codigo": resultado.codigo, "error": resultado.error,
@@ -81,6 +83,8 @@ def evaluar_casos(casos, datos, interpretar, *, intervalo_s=0):
             "calificaciones": calificar(caso["esperado"], obtenido),
             "esperado": caso["esperado"], "obtenido": obtenido,
         })
+        if resultado.codigo == 503:
+            break
         # Mantiene la separación entre llamadas incluso al encadenar dos ejecuciones.
         if intervalo_s > resultado.latencia_s:
             sleep(intervalo_s - resultado.latencia_s)
@@ -127,13 +131,13 @@ def seleccionar_casos(ids=None, *, todos=False):
 
 
 def ejecutar_evaluacion(casos, datos, interpretar, modelo, uri, *, directorio=RAIZ / "evidencia", intervalo_s=0):
-    mlflow.set_tracking_uri(uri)
+    configurar_mlflow(uri)
     mlflow.set_experiment(EXPERIMENTO)
     with mlflow.start_run(run_name=modelo) as run:
         ids = [caso["id"] for caso in casos]
         parametros = {"modelo": modelo, "casos": len(ids), "ids": ",".join(ids), "intervalo_s": intervalo_s}
         mlflow.log_params(parametros)
-        resultados = evaluar_casos(casos, datos, interpretar, intervalo_s=intervalo_s)
+        resultados = evaluar_casos(casos, datos, interpretar, intervalo_s=intervalo_s, modelo_traza=modelo)
         metricas = resumir(resultados)
         directorio.mkdir(parents=True, exist_ok=True)
         informe = directorio / f"evaluacion-{run.info.run_id}.json"
@@ -141,7 +145,10 @@ def ejecutar_evaluacion(casos, datos, interpretar, modelo, uri, *, directorio=RA
             "run_id": run.info.run_id, "parametros": parametros, "metricas": metricas, "resultados": resultados,
         }), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         mlflow.log_metrics({k: v for k, v in metricas.items() if v is not None})
+        if resultados[-1]["codigo"] == 503:
+            mlflow.set_tag("evaluacion_interrumpida", "interprete_no_disponible")
         mlflow.log_artifact(str(informe))
+    mlflow.flush_trace_async_logging()
     return informe
 
 
@@ -166,7 +173,10 @@ def main():
     interpretar = crear_interprete(datos, modelo_id=args.modelo)
     if interpretar is None:
         parser.error("Configura OPENROUTER_API_KEY antes de ejecutar la evaluación")
-    print(ejecutar_evaluacion(casos, datos, interpretar, args.modelo, uri, intervalo_s=3.1))
+    informe = ejecutar_evaluacion(casos, datos, interpretar, args.modelo, uri, intervalo_s=3.1)
+    print(informe)
+    if json.loads(informe.read_text(encoding="utf-8"))["resultados"][-1]["codigo"] == 503:
+        parser.exit(1, "Evaluación detenida: el intérprete no está disponible.\n")
 
 
 if __name__ == "__main__":

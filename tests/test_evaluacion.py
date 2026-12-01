@@ -57,7 +57,7 @@ def test_texto_distinto_no_reduce_exactitud_semantica():
 
 
 def test_evaluacion_incluye_fallos_y_distingue_costo_desconocido_de_cero():
-    casos = seleccionar_casos(["D002", "D082"])
+    casos = seleccionar_casos(["D002", "D082", "P001"])
 
     def simulacion(_):
         consumo_actual.get().update(tokens_entrada=20, tokens_salida=5, costo_usd=0)

@@ -1,0 +1,443 @@
+{
+  "run_id": "d444935c0456492b89e97f41c1768d03",
+  "parametros": {
+    "modelo": "liquid/lfm-3-1.7b:free",
+    "casos": 15,
+    "ids": "D002,D006,D009,D025,D038,D052,D056,D073,D079,D082,P001,P002,P003,P004,P005",
+    "intervalo_s": 3.1
+  },
+  "metricas": {
+    "casos": 6,
+    "errores": 1,
+    "latencia_media_s": 10.051158266166567,
+    "latencia_p95_s": 21.95481418199961,
+    "tasa_estado": 0.8333333333333334,
+    "tasa_lineas": 0.6666666666666666,
+    "tasa_total": 0.6666666666666666,
+    "tasa_fecha_entrega": 0.8333333333333334,
+    "tasa_sustituciones": 0.8333333333333334,
+    "tasa_pendientes": 0.8333333333333334,
+    "tasa_motivos_revision": 0.8333333333333334,
+    "tasa_exactitud_global": 0.6666666666666666,
+    "tasa_texto_pendientes": 0.8333333333333334,
+    "casos_con_pendientes": 0,
+    "tasa_texto_en_casos_con_pendientes": null,
+    "tokens_entrada_conocidos": 19264.0,
+    "tokens_entrada_desconocidos_casos": 1,
+    "tokens_salida_conocidos": 17090.0,
+    "tokens_salida_desconocidos_casos": 1,
+    "costo_usd_conocidos": 0.0,
+    "costo_usd_desconocidos_casos": 1
+  },
+  "resultados": [
+    {
+      "id": "D002",
+      "tipo": "fuera_de_alcance",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 7.119118763999722,
+      "modelo_devuelto": "liquid/lfm-3-1.7b:free",
+      "tokens_entrada": 3847,
+      "tokens_salida": 2125,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "fuera_de_alcance",
+        "lineas": [],
+        "total": 0.0,
+        "fecha_entrega": null,
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": {
+        "estado": "fuera_de_alcance",
+        "lineas": [],
+        "total": 0.0,
+        "fecha_entrega": null,
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "¡Gracias por escribirnos! Quedamos a la orden."
+      }
+    },
+    {
+      "id": "D006",
+      "tipo": "simple",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 7.018309757000679,
+      "modelo_devuelto": "liquid/lfm-3-1.7b:free",
+      "tokens_entrada": 3821,
+      "tokens_salida": 1997,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "A15",
+            "cantidad": 15,
+            "precio_unitario": 120.0,
+            "descuento_pct": 4,
+            "subtotal": 1728.0
+          }
+        ],
+        "total": 1728.0,
+        "fecha_entrega": "2026-12-03",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "A15",
+            "cantidad": 15,
+            "precio_unitario": 120.0,
+            "descuento_pct": 4,
+            "subtotal": 1728.0
+          }
+        ],
+        "total": 1728.0,
+        "fecha_entrega": "2026-12-03",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "¡Gracias por su pedido! Está confirmado para el 03/12/2026."
+      }
+    },
+    {
+      "id": "D009",
+      "tipo": "simple",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 14.663380907999453,
+      "modelo_devuelto": "liquid/lfm-3-1.7b:free",
+      "tokens_entrada": 3877,
+      "tokens_salida": 4686,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "B04",
+            "cantidad": 5,
+            "precio_unitario": 110.0,
+            "descuento_pct": 0,
+            "subtotal": 550.0
+          },
+          {
+            "sku": "S05",
+            "cantidad": 2,
+            "precio_unitario": 48.0,
+            "descuento_pct": 0,
+            "subtotal": 96.0
+          },
+          {
+            "sku": "L03",
+            "cantidad": 2,
+            "precio_unitario": 108.0,
+            "descuento_pct": 0,
+            "subtotal": 216.0
+          },
+          {
+            "sku": "A15",
+            "cantidad": 4,
+            "precio_unitario": 120.0,
+            "descuento_pct": 0,
+            "subtotal": 480.0
+          }
+        ],
+        "total": 1342.0,
+        "fecha_entrega": "2026-12-05",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "B04",
+            "cantidad": 5,
+            "precio_unitario": 110.0,
+            "descuento_pct": 0,
+            "subtotal": 550.0
+          },
+          {
+            "sku": "S05",
+            "cantidad": 2,
+            "precio_unitario": 48.0,
+            "descuento_pct": 0,
+            "subtotal": 96.0
+          },
+          {
+            "sku": "L03",
+            "cantidad": 2,
+            "precio_unitario": 108.0,
+            "descuento_pct": 0,
+            "subtotal": 216.0
+          },
+          {
+            "sku": "A15",
+            "cantidad": 4,
+            "precio_unitario": 120.0,
+            "descuento_pct": 0,
+            "subtotal": 480.0
+          }
+        ],
+        "total": 1342.0,
+        "fecha_entrega": "2026-12-05",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "¡Gracias por su pedido! Está confirmado para el 05/12/2026."
+      }
+    },
+    {
+      "id": "D025",
+      "tipo": "habitual",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 24.38529193999966,
+      "modelo_devuelto": "liquid/lfm-3-1.7b:free",
+      "tokens_entrada": 3856,
+      "tokens_salida": 6132,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": false,
+        "total": false,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": false,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "A10",
+            "cantidad": 2,
+            "precio_unitario": 96.0,
+            "descuento_pct": 0,
+            "subtotal": 192.0
+          },
+          {
+            "sku": "B02",
+            "cantidad": 1,
+            "precio_unitario": 144.0,
+            "descuento_pct": 0,
+            "subtotal": 144.0
+          },
+          {
+            "sku": "L01",
+            "cantidad": 2,
+            "precio_unitario": 264.0,
+            "descuento_pct": 0,
+            "subtotal": 528.0
+          },
+          {
+            "sku": "P01",
+            "cantidad": 4,
+            "precio_unitario": 168.0,
+            "descuento_pct": 0,
+            "subtotal": 672.0
+          }
+        ],
+        "total": 1536.0,
+        "fecha_entrega": "2026-12-11",
+        "sustituciones": [
+          {
+            "sku_solicitado": "B03",
+            "sku_entregado": "B02",
+            "cantidad": 1
+          }
+        ],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "A10",
+            "cantidad": 2,
+            "precio_unitario": 96.0,
+            "descuento_pct": 0,
+            "subtotal": 192.0
+          },
+          {
+            "sku": "A11",
+            "cantidad": 3,
+            "precio_unitario": 75.0,
+            "descuento_pct": 0,
+            "subtotal": 225.0
+          },
+          {
+            "sku": "B02",
+            "cantidad": 1,
+            "precio_unitario": 144.0,
+            "descuento_pct": 0,
+            "subtotal": 144.0
+          },
+          {
+            "sku": "L01",
+            "cantidad": 2,
+            "precio_unitario": 264.0,
+            "descuento_pct": 0,
+            "subtotal": 528.0
+          },
+          {
+            "sku": "P01",
+            "cantidad": 4,
+            "precio_unitario": 168.0,
+            "descuento_pct": 0,
+            "subtotal": 672.0
+          }
+        ],
+        "total": 1761.0,
+        "fecha_entrega": "2026-12-11",
+        "sustituciones": [
+          {
+            "sku_solicitado": "B03",
+            "sku_entregado": "B02",
+            "cantidad": 1
+          }
+        ],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "¡Gracias por su pedido! Está confirmado para el 11/12/2026."
+      }
+    },
+    {
+      "id": "D038",
+      "tipo": "fuera_de_alcance",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 6.901602817999446,
+      "modelo_devuelto": "liquid/lfm-3-1.7b:free",
+      "tokens_entrada": 3863,
+      "tokens_salida": 2150,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": true,
+        "lineas": true,
+        "total": true,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": true,
+        "motivos_revision": true,
+        "exactitud_global": true,
+        "texto_pendientes": true
+      },
+      "esperado": {
+        "estado": "fuera_de_alcance",
+        "lineas": [],
+        "total": 0.0,
+        "fecha_entrega": null,
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": {
+        "estado": "fuera_de_alcance",
+        "lineas": [],
+        "total": 0.0,
+        "fecha_entrega": null,
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": [],
+        "mensaje_cliente": "¡Gracias por escribirnos! Quedamos a la orden."
+      }
+    },
+    {
+      "id": "D052",
+      "tipo": "agotado",
+      "codigo": 503,
+      "error": "El intérprete no está disponible.",
+      "latencia_s": 0.21924541000043973,
+      "modelo_devuelto": null,
+      "tokens_entrada": null,
+      "tokens_salida": null,
+      "costo_usd": null,
+      "calificaciones": {
+        "estado": false,
+        "lineas": false,
+        "total": false,
+        "fecha_entrega": false,
+        "sustituciones": false,
+        "pendientes": false,
+        "motivos_revision": false,
+        "texto_pendientes": false,
+        "exactitud_global": false
+      },
+      "esperado": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "P01",
+            "cantidad": 1,
+            "precio_unitario": 168.0,
+            "descuento_pct": 0,
+            "subtotal": 168.0
+          },
+          {
+            "sku": "B09",
+            "cantidad": 2,
+            "precio_unitario": 96.0,
+            "descuento_pct": 0,
+            "subtotal": 192.0
+          }
+        ],
+        "total": 360.0,
+        "fecha_entrega": "2026-11-27",
+        "sustituciones": [
+          {
+            "sku_solicitado": "B10",
+            "sku_entregado": "B09",
+            "cantidad": 2
+          }
+        ],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": null
+    }
+  ]
+}
