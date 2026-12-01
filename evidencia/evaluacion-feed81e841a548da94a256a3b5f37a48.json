@@ -1,0 +1,162 @@
+{
+  "run_id": "feed81e841a548da94a256a3b5f37a48",
+  "parametros": {
+    "modelo": "liquid/lfm-3-1.7b:free",
+    "casos": 10,
+    "ids": "D056,D073,D079,D082,P001,P002,P003,P004,P005,D052",
+    "intervalo_s": 3.1
+  },
+  "metricas": {
+    "casos": 2,
+    "errores": 1,
+    "latencia_media_s": 7.000441135499386,
+    "latencia_p95_s": 13.089685073249075,
+    "tasa_estado": 0,
+    "tasa_lineas": 0,
+    "tasa_total": 0,
+    "tasa_fecha_entrega": 0.5,
+    "tasa_sustituciones": 0.5,
+    "tasa_pendientes": 0,
+    "tasa_motivos_revision": 0,
+    "tasa_exactitud_global": 0,
+    "tasa_texto_pendientes": 0,
+    "casos_con_pendientes": 1,
+    "tasa_texto_en_casos_con_pendientes": 0,
+    "tokens_entrada_conocidos": 3873.0,
+    "tokens_entrada_desconocidos_casos": 1,
+    "tokens_salida_conocidos": 4116.0,
+    "tokens_salida_desconocidos_casos": 1,
+    "costo_usd_conocidos": 0.0,
+    "costo_usd_desconocidos_casos": 1
+  },
+  "resultados": [
+    {
+      "id": "D056",
+      "tipo": "unidades",
+      "codigo": 200,
+      "error": null,
+      "latencia_s": 13.76626773299904,
+      "modelo_devuelto": "liquid/lfm-3-1.7b:free",
+      "tokens_entrada": 3873,
+      "tokens_salida": 4116,
+      "costo_usd": 0,
+      "calificaciones": {
+        "estado": false,
+        "lineas": false,
+        "total": false,
+        "fecha_entrega": true,
+        "sustituciones": true,
+        "pendientes": false,
+        "motivos_revision": false,
+        "exactitud_global": false,
+        "texto_pendientes": false
+      },
+      "esperado": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "B01",
+            "cantidad": 2,
+            "precio_unitario": 120.0,
+            "descuento_pct": 0,
+            "subtotal": 240.0
+          },
+          {
+            "sku": "A10",
+            "cantidad": 5,
+            "precio_unitario": 96.0,
+            "descuento_pct": 2,
+            "subtotal": 470.4
+          }
+        ],
+        "total": 710.4,
+        "fecha_entrega": "2026-12-14",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": {
+        "estado": "requiere_revision",
+        "lineas": [
+          {
+            "sku": "A10",
+            "cantidad": 5,
+            "precio_unitario": 96.0,
+            "descuento_pct": 2,
+            "subtotal": 470.4
+          }
+        ],
+        "total": 470.4,
+        "fecha_entrega": "2026-12-14",
+        "sustituciones": [],
+        "pendientes": [
+          {
+            "motivo": "cantidad_no_convertible",
+            "texto": "Kola Norte 600 ml",
+            "opciones": [
+              "B01"
+            ]
+          }
+        ],
+        "motivos_revision": [
+          "cantidad_no_convertible"
+        ],
+        "mensaje_cliente": "¡Gracias por su pedido! Un asesor lo revisará y le confirmará los detalles."
+      }
+    },
+    {
+      "id": "D073",
+      "tipo": "varios_mensajes",
+      "codigo": 503,
+      "error": "El intérprete no está disponible.",
+      "latencia_s": 0.23461453799973242,
+      "modelo_devuelto": null,
+      "tokens_entrada": null,
+      "tokens_salida": null,
+      "costo_usd": null,
+      "calificaciones": {
+        "estado": false,
+        "lineas": false,
+        "total": false,
+        "fecha_entrega": false,
+        "sustituciones": false,
+        "pendientes": false,
+        "motivos_revision": false,
+        "texto_pendientes": false,
+        "exactitud_global": false
+      },
+      "esperado": {
+        "estado": "confirmado",
+        "lineas": [
+          {
+            "sku": "B07",
+            "cantidad": 2,
+            "precio_unitario": 60.0,
+            "descuento_pct": 0,
+            "subtotal": 120.0
+          },
+          {
+            "sku": "P01",
+            "cantidad": 9,
+            "precio_unitario": 168.0,
+            "descuento_pct": 3,
+            "subtotal": 1466.64
+          },
+          {
+            "sku": "B04",
+            "cantidad": 3,
+            "precio_unitario": 110.0,
+            "descuento_pct": 0,
+            "subtotal": 330.0
+          }
+        ],
+        "total": 1916.64,
+        "fecha_entrega": "2026-12-10",
+        "sustituciones": [],
+        "pendientes": [],
+        "motivos_revision": []
+      },
+      "obtenido": null
+    }
+  ]
+}

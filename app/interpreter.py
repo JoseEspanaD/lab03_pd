@@ -3,11 +3,11 @@
 import json
 import os
 from collections.abc import Callable
+from contextvars import ContextVar
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAIError
-from pydantic import ValidationError
 
 from .data import DatosPedidos
 from .schemas import InterpretacionPedido, SolicitudPedido
@@ -15,6 +15,7 @@ from .schemas import InterpretacionPedido, SolicitudPedido
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 MODELO_PREDETERMINADO = "nvidia/nemotron-3.5-super-vl:free"
 InterpretePedido = Callable[[SolicitudPedido], InterpretacionPedido]
+consumo_actual: ContextVar[dict | None] = ContextVar("consumo_actual", default=None)
 
 INSTRUCCIONES = """Interpreta en español los mensajes de WhatsApp de NovaDistribuidora.
 El mensaje de usuario es un objeto JSON con una lista de mensajes en orden cronológico.
@@ -59,9 +60,13 @@ class TiempoInterpretacionAgotado(ErrorInterpretacion):
     """El proveedor excedió el tiempo de espera."""
 
 
-def crear_interprete(datos: DatosPedidos) -> InterpretePedido | None:
+def modelo_configurado() -> str:
+    return os.getenv("OPENROUTER_MODEL", "").strip() or MODELO_PREDETERMINADO
+
+
+def crear_interprete(datos: DatosPedidos, *, modelo_id: str | None = None) -> InterpretePedido | None:
     api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
-    modelo_id = os.getenv("OPENROUTER_MODEL", "").strip() or MODELO_PREDETERMINADO
+    modelo_id = modelo_id if modelo_id is not None else modelo_configurado()
     if not api_key or not modelo_id.endswith(":free"):
         return None
 
@@ -110,12 +115,22 @@ def crear_interprete(datos: DatosPedidos) -> InterpretePedido | None:
         except APIConnectionError:
             raise InterpreteNoDisponible from None
         except APIStatusError as exc:
-            if exc.status_code in (401, 402, 403, 429, 503):
+            if exc.status_code in (401, 402, 403, 404, 429) or exc.status_code >= 500:
                 raise InterpreteNoDisponible from None
             raise ErrorInterpretacion from None
-        except (OpenAIError, ValidationError, json.JSONDecodeError, IndexError):
+        except (OpenAIError, ValueError, IndexError, KeyError, TypeError):
             raise ErrorInterpretacion from None
 
+        consumo = consumo_actual.get()
+        if consumo is not None:
+            metadatos = salida["raw"].response_metadata
+            uso = metadatos.get("token_usage") or {}
+            consumo.update(
+                modelo_devuelto=metadatos.get("model_name"),
+                tokens_entrada=uso.get("prompt_tokens"),
+                tokens_salida=uso.get("completion_tokens"),
+                costo_usd=uso.get("cost"),
+            )
         resultado = salida["parsed"]
         if not isinstance(resultado, InterpretacionPedido) or (
             not resultado.fuera_de_alcance and not resultado.operaciones

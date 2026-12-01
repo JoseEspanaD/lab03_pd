@@ -1,0 +1,23 @@
+{
+  "modelo": "nvidia/nemotron-3.5-super-vl:free",
+  "fuente": "ejemplos/mensajes_dev.jsonl",
+  "reserva_minima": 10,
+  "criterio": "Selección manual por diversidad de reglas y dificultad, antes de observar resultados. Excluye la muestra formal original y los casos preliminares D079 y D082. Se usa el prefijo en este orden si la cuota libre permite menos casos.",
+  "casos": [
+    {"id": "D032", "tipo": "agotado", "cobertura": "Sustitución, descuento y crédito excedido con varias líneas."},
+    {"id": "D053", "tipo": "audio", "cobertura": "Audio transcrito, producto ambiguo y descuento en un pedido mixto."},
+    {"id": "D039", "tipo": "no_existe", "cobertura": "Producto inexistente junto a dos productos del catálogo y un descuento."},
+    {"id": "D040", "tipo": "habitual", "cobertura": "Pedido habitual con agregado, eliminación y crédito excedido."},
+    {"id": "D076", "tipo": "varios_mensajes", "cobertura": "Tres mensajes con agregado y corrección de una cantidad en quintales."},
+    {"id": "D084", "tipo": "unidades", "cobertura": "Cantidad expresada en docenas combinada con fardos."},
+    {"id": "D080", "tipo": "varios_mensajes", "cobertura": "Habitual con agregado en tres mensajes, cinco líneas y sustitución."},
+    {"id": "D066", "tipo": "fuera_de_alcance", "cobertura": "Consulta de saldo sin pedido."},
+    {"id": "D065", "tipo": "unidades", "cobertura": "Conversión de 36 botellas junto a cajas y quintales, con descuento."},
+    {"id": "D027", "tipo": "agotado", "cobertura": "Producto agotado sin sustituto junto a una línea disponible."},
+    {"id": "D023", "tipo": "credito", "cobertura": "Crédito insuficiente en un pedido de tres productos."},
+    {"id": "D047", "tipo": "varios_mensajes", "cobertura": "Pedido habitual en dos mensajes con dos sustituciones."},
+    {"id": "D070", "tipo": "correccion", "cobertura": "Corrección en el segundo mensaje de un pedido de tres productos, con descuento."},
+    {"id": "D074", "tipo": "unidades", "cobertura": "Lista multilínea con cantidad al inicio y al final, bolsas sueltas y error ortográfico."},
+    {"id": "D028", "tipo": "ambiguo", "cobertura": "Alias ambiguo con cantidad omitida junto a un producto con descuento."}
+  ]
+}

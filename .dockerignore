@@ -34,6 +34,7 @@ dist
 mlruns
 mlartifacts
 mlflow.db
+mlflow.db-*
 **/*.log
 **/*.tmp
 **/*.swp
