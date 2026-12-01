@@ -1,5 +1,22 @@
 # Repositorio de laboratorio 3
 
+## Levantar la API y MLflow con Docker Compose
+
+1. Desde la raíz, ejecuta `cp -n .env.example .env` y configura `OPENROUTER_API_KEY` en `.env`. El modelo predeterminado es `nvidia/nemotron-3.5-super-vl:free`.
+2. Coloca `productos.parquet`, `sinonimos.parquet`, `precios_escala.parquet`, `clientes.parquet` e `historial_pedidos.parquet` en `datos/`. Si están en otra carpeta del host, indica su ruta con `DATA_DIR`. Compose monta esa carpeta en modo solo lectura. Para ejecutar la evaluación desde el host, coloca también `mensajes_dev.jsonl` en `ejemplos/`.
+3. Si ya ejecutas Uvicorn o MLflow localmente en los puertos 8000 o 5000, detén el proceso correspondiente. Valida la configuración y levanta los servicios.
+
+   ```bash
+   docker compose config --quiet
+   docker compose build
+   docker compose up -d
+   docker compose ps
+   ```
+
+La API escucha en `http://127.0.0.1:8000`, con `GET /health` y `POST /v1/pedidos/interpretar`. La interfaz de MLflow está en `http://127.0.0.1:5000`. Dentro de Compose, la API usa `http://mlflow:5000` y sigue atendiendo pedidos cuando MLflow se interrumpe. El estado de esa dependencia se refleja en el cuerpo de `GET /health`.
+
+Ejecuta `docker compose down` para detener los servicios y conservar la base SQLite y los artefactos del volumen `mlflow-data`. El volumen y los archivos de las evaluaciones locales se almacenan por separado.
+
 ## MLflow y evaluación de NovaDistribuidora
 
 Desde la raíz, inicia MLflow en una terminal con el ambiente `lab03`.
